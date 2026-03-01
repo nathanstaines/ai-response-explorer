@@ -109,8 +109,11 @@ useEffect(() => {
 Tests validate the schema itself, ensuring the contract with the API is enforced and regressions are caught early:
 
 ```typescript
-it('rejects a response with a missing required field', () => {
-  const result = AIResponseSchema.safeParse({ requestId: '123' });
+it('rejects a response with missing required fields', () => {
+  const result = AIResponseSchema.safeParse({
+    requestId: 'req_1',
+  });
+
   expect(result.success).toBe(false);
 });
 ```
